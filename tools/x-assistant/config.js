@@ -7,10 +7,10 @@ import "./load-env.js"; // Load .env before reading environment variables
 import { getAllSearchQueries, getFilters } from "./orchestration.js";
 
 export const CONFIG = {
-  // MegaLLM API (for drafting replies)
+  // OpenRouter API (for drafting replies)
   apiKey: process.env.MEGALLM_API_KEY || "",
-  apiBaseUrl: process.env.MEGALLM_BASE_URL || "https://ai.megallm.io/v1",
-  model: process.env.MODEL || "deepseek-ai/deepseek-v3.1-terminus",
+  apiBaseUrl: process.env.MEGALLM_BASE_URL || "https://openrouter.ai/api/v1",
+  model: process.env.MODEL || "openrouter/auto",
 
   product: {
     name: "MegaLLM",
@@ -21,21 +21,30 @@ export const CONFIG = {
 
   // X Scraper API
   xScraperApiKey: process.env.X_SCRAPER_API_KEY || "",
-  xScraperApiUrl: process.env.X_SCRAPER_API_URL || "http://localhost:3005",
-  // If using remote: https://api.xscraper.io
+  xScraperApiUrl: process.env.X_SCRAPER_API_URL || "https://api.xscraper.io",
 
   // Tweet fetching - using smart orchestration
   tweets: {
+    // Enhanced queries with advanced Twitter search operators
+    // Format: "topic -filter:nativeretweets min_faves:5 -filter:videos filter:safe lang:en"
     searchQueries: [
-      "llm api gateway",
-      "unified llm api",
-      "llm routing",
-      "groq api",
-      "openrouter",
+      "llm api gateway -filter:nativeretweets min_faves:5 filter:safe",
+      "unified llm api -filter:videos filter:safe",
+      "llm routing min_faves:3 -filter:nativeretweets",
+      "groq api llm -filter:nativeretweets",
+      "openrouter alternative -filter:videos",
     ],
     maxResults: 4,                         // per query
     minLikes: 5,                           // Quality filter: minimum 5 likes
     minReplies: 0,                         // Get all tweets with engagement
+  },
+  
+  // Rate limiting configuration for API calls
+  rateLimiting: {
+    backoffMultiplier: 2,                  // Exponential: 15s → 30s → 60s
+    initialWaitMs: 15000,                  // Start with 15s on first rate limit
+    maxRetries: 3,                         // Max attempts before giving up
+    delayBetweenTweetsMs: 8000,           // Delay between processing tweets (prevents hammering API)
   },
 
   // Reply drafting rules

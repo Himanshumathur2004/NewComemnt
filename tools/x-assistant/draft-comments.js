@@ -13,26 +13,34 @@ import { DATA_DIR, TWEETS_FILE, DRAFTS_FILE } from "./paths.js";
 import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 
-function getMegaLLM() {
+async function callOpenRouter(model, systemPrompt, userPrompt) {
   const apiKey = CONFIG.apiKey;
-
-  const fetchWithAuth = async (url, options = {}) => {
-    const headers = new Headers(options.headers || {});
-    headers.delete("authorization");
-    headers.delete("Authorization");
-    headers.set("Authorization", `Bearer ${apiKey}`);
-
-    return fetch(url, {
-      ...options,
-      headers,
-    });
-  };
-
-  return createOpenAI({
-    apiKey,
-    baseURL: CONFIG.apiBaseUrl,
-    fetch: fetchWithAuth,
+  const baseURL = CONFIG.apiBaseUrl;
+  
+  const response = await fetch(`${baseURL}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      temperature: 0.7,
+      max_tokens: 500,
+    }),
   });
+
+  if (!response.ok) {
+    const error = await response.text();
+    throw new Error(`OpenRouter API error: ${response.status} ${error}`);
+  }
+
+  const data = await response.json();
+  return data.choices[0].message.content;
 }
 
 // ── Relevance scoring ───────────────────────────────
@@ -123,14 +131,13 @@ async function draftReplyOptions(tweet) {
     throw new Error("MEGALLM_API_KEY not configured");
   }
 
-  const megallm = getMegaLLM();
-  const model = megallm("gpt-4o-mini"); // Try faster/more accessible model
-
+  const model = CONFIG.model || "mistral/mistral-7b-instruct";
   const engagement = detectEngagementPotential(tweet);
 
-  const prompt = `
-You are a helpful contributor on X (Twitter). Reply to this tweet in a natural, conversational way.
-Generate 3 different reply options that could work. Be concise (under 60 words).
+  const systemPrompt = `You are a helpful contributor on X (Twitter). Reply to tweets in a natural, conversational way.
+Rule: Return ONLY valid JSON with 3 reply options. No markdown, no explanation.`;
+
+  const userPrompt = `Generate 3 different reply options for this tweet (each under 280 characters, natural language):
 
 Tweet: "${tweet.text}"
 Author: @${tweet.authorUsername}
@@ -140,29 +147,23 @@ Guidelines:
 - Keep it under 280 characters (fits on X)
 - Be natural and conversational
 - Avoid corporate/AI-sounding language
-- ${CONFIG.replies.avoid.map((phrase) => `Don't say "${phrase}"`).join("\n- ")}
-- Only mention MegaLLM if genuinely relevant (~10% of replies)
+- ${CONFIG.replies.avoid.map((phrase) => `Don't say "${phrase}"`).join("; ")}
 
-Return valid JSON ONLY (no markdown, no explanation):
+Return valid JSON ONLY:
 {
   "options": [
     { "text": "...", "type": "question|insight|agreement" },
     { "text": "...", "type": "question|insight|agreement" },
     { "text": "...", "type": "question|insight|agreement" }
   ]
-}
-`;
+}`;
 
-  // Retry logic with exponential backoff
+  // Retry logic with configurable exponential backoff
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const maxAttempts = CONFIG.rateLimiting.maxRetries;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      const { text } = await generateText({
-        model,
-        prompt,
-        temperature: 0.8,
-        maxTokens: 300,
-      });
+      const text = await callOpenRouter(model, systemPrompt, userPrompt);
 
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (!jsonMatch) {
@@ -175,12 +176,14 @@ Return valid JSON ONLY (no markdown, no explanation):
     } catch (err) {
       lastError = err;
       
-      // If rate limited, wait much longer before retry
-      if (err.message && err.message.includes("Too Many Requests")) {
-        const waitMs = Math.pow(3, attempt) * 5000; // 15s, 45s, 135s
-        console.log(`    ⏳ Rate limited. Waiting ${waitMs / 1000}s before retry...`);
+      // If rate limited, wait with configurable backoff
+      if (err.message && (err.message.includes("Too Many Requests") || err.message.includes("429"))) {
+        const baseWait = CONFIG.rateLimiting.initialWaitMs;
+        const multiplier = CONFIG.rateLimiting.backoffMultiplier;
+        const waitMs = baseWait * Math.pow(multiplier, attempt - 1);
+        console.log(`    ⏳ Rate limited (attempt ${attempt}/${CONFIG.rateLimiting.maxRetries}). Waiting ${waitMs / 1000}s before retry...`);
         await new Promise((r) => setTimeout(r, waitMs));
-      } else if (attempt < 3) {
+      } else if (attempt < maxAttempts) {
         // Other errors: quick retry
         await new Promise((r) => setTimeout(r, 2000));
       }
@@ -227,13 +230,14 @@ export async function draftComments() {
         megallmScore: relevance.score,
         engagementLevel: engagement.level,
         url: tweet.url,
+        status: "draft",
         createdAt: new Date().toISOString(),
       });
     }
 
-    // Rate limit: wait between tweets
+    // Rate limit: wait between tweets (configurable)
     if (i < tweets.length - 1) {
-      await new Promise((r) => setTimeout(r, 8000)); // 8 seconds between tweets for rate limiting
+      await new Promise((r) => setTimeout(r, CONFIG.rateLimiting.delayBetweenTweetsMs));
     }
   }
 

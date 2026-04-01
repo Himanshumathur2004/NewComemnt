@@ -198,9 +198,32 @@ for (const key of Object.keys(PLATFORMS)) {
   const p = PLATFORMS[key];
 
   app.get(`/api/${key}/drafts`, async (req, res) => {
-    const drafts = await readDrafts(p.draftsFile);
+    let drafts = await readDrafts(p.draftsFile);
     const status = req.query.status;
-    res.json(status ? drafts.filter((d) => d.status === status) : drafts);
+    drafts = status ? drafts.filter((d) => d.status === status) : drafts;
+    
+    // Normalize X/Twitter drafts to common format
+    if (key === 'x') {
+      drafts = drafts.map((d, i) => ({
+        _i: i,
+        comment: d.replyText,
+        optionStyle: d.replyType,
+        wordCount: (d.replyText || '').length,
+        optionNumber: i + 1,
+        megallmScore: d.megallmScore || 0,
+        mentionsProduct: false,
+        postUrl: d.url,
+        status: d.status,
+        postedAt: d.postedAt,
+        postId: d.tweetId,
+        postTitle: d.tweetText,
+        postUps: d.likes || 0,
+        primaryTag: d.authorUsername,
+        ...d
+      }));
+    }
+    
+    res.json(drafts.map((d, i) => ({ ...d, _i: i })));
   });
 
   app.get(`/api/${key}/cache`, async (_req, res) => {

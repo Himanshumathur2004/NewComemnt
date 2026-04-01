@@ -11,8 +11,9 @@ const repoRoot = path.join(__dirname, "../../");
 const envLocal = path.join(repoRoot, ".env.local");
 const envFile = path.join(repoRoot, ".env");
 
+// Force override: .env values take precedence over system environment variables
 if (fs.existsSync(envLocal)) {
-  dotenv.config({ path: envLocal });
+  dotenv.config({ path: envLocal, override: true });
 } else if (fs.existsSync(envFile)) {
-  dotenv.config({ path: envFile });
+  dotenv.config({ path: envFile, override: true });
 }

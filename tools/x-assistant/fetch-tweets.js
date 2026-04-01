@@ -81,7 +81,7 @@ async function searchTweets(query, maxResults = 100) {
           replies: tweet.stats?.replies || 0,
           retweets: tweet.retweets || 0,
           conversationId: tweet.id,
-          url: tweet.url || tweet.link || `https://x.com/${tweet.username}/status/${tweet.id}`,
+          url: `https://x.com/${tweet.username}/status/${tweet.id}`,
           topReplies: [], // Populated by fetchReplies
         };
       });
