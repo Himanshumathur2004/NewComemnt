@@ -31,6 +31,24 @@ function classifyStory(title) {
   return "story";
 }
 
+/**
+ * Check if a story title matches any of the topic keywords.
+ * Used to filter for AI/LLM relevant stories only.
+ */
+function matchesTopic(title) {
+  const t = (title || "").toLowerCase();
+  const { topicKeywords } = CONFIG.hn;
+  
+  // Match if any keyword appears in title
+  for (const keyword of topicKeywords) {
+    const wordBoundary = new RegExp(`\\b${keyword}\\b`, "i");
+    if (wordBoundary.test(t)) {
+      return true; // Found a matching keyword
+    }
+  }
+  return false; // No matching keywords
+}
+
 async function fetchJson(path) {
   const res = await fetch(`${HN}${path}`);
   if (!res.ok) throw new Error(`HN ${path}: HTTP ${res.status}`);
@@ -60,11 +78,13 @@ async function fetchTopComments(storyId, limit) {
 export async function fetchAllStories() {
   await mkdir(DATA_DIR, { recursive: true });
 
-  const { list, idFetchLimit, minScore, maxComments, maxStories, topLevelCommentSample } =
+  const { list, idFetchLimit, minScore, maxComments, maxStories, topLevelCommentSample, strictTopicFilter } =
     CONFIG.hn;
   const listName = ["top", "new", "best"].includes(list) ? list : "top";
 
   console.log(`\nFetching HN /${listName}stories (up to ${idFetchLimit} ids)...\n`);
+  console.log(`📌 Topic Filter: ${strictTopicFilter ? "STRICT (AI/LLM only)" : "RELAXED (all + AI/LLM boost)"}`);
+  console.log(`🎯 Keywords: ${CONFIG.hn.topicKeywords.length} topics being monitored\n`);
 
   const ids = await fetchJson(`/${listName}stories.json`);
   await delay(CONFIG.hn.requestDelayMs);
@@ -85,6 +105,13 @@ export async function fetchAllStories() {
       const descendants = item.descendants ?? 0;
       if (score < minScore) continue;
       if (descendants > maxComments) continue;
+
+      // Topic filtering
+      const isTopicRelevant = matchesTopic(item.title);
+      if (strictTopicFilter && !isTopicRelevant) {
+        // Skip non-relevant stories in strict mode
+        continue;
+      }
 
       const primaryTag = classifyStory(item.title);
       const url =
@@ -109,8 +136,12 @@ export async function fetchAllStories() {
       };
 
       post.topComments = await fetchTopComments(id, topLevelCommentSample);
+      post.isTopicRelevant = isTopicRelevant; // Store for reference
       posts.push(post);
-      console.log(`  ✓ ${post.primaryTag} ${score}pts ${descendants}cmt: "${post.title.slice(0, 52)}..."`);
+      
+      // Log with topic indicator
+      const topicBadge = isTopicRelevant ? "🎯" : "📄";
+      console.log(`  ${topicBadge} ${post.primaryTag} ${score}pts ${descendants}cmt: "${post.title.slice(0, 52)}..."`);
     } catch (err) {
       console.error(`  ✗ item ${id}: ${err.message}`);
     }

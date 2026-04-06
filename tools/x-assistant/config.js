@@ -1,16 +1,25 @@
 // ─────────────────────────────────────────────────────────────
 // X (Twitter) Assistant Configuration
-// Uses X Scraper API (https://api.xscraper.io)
+// Uses Chutes API (https://chutes.ai/app)
 // ─────────────────────────────────────────────────────────────
 
 import "./load-env.js"; // Load .env before reading environment variables
 import { getAllSearchQueries, getFilters } from "./orchestration.js";
 
 export const CONFIG = {
-  // OpenRouter API (for drafting replies)
-  apiKey: process.env.MEGALLM_API_KEY || "",
-  apiBaseUrl: process.env.MEGALLM_BASE_URL || "https://openrouter.ai/api/v1",
-  model: process.env.MODEL || "openrouter/auto",
+  // Chutes API (for drafting replies)
+  apiKey: process.env.CHUTES_API_KEY || "cpk_6875eccdc50d4419b5fa5ce18ed2b0a3.5cb40fdd47a353d7bbf18cc4cd54e682.TYU5n5aAuP7fOuSeJrRnm4jvn7qSABd4",
+  apiBaseUrl: process.env.CHUTES_API_URL || "https://llm.chutes.ai/v1",
+  // Available Chutes models: MiniMax, DeepSeek, Llama, Mistral, Qwen, etc.
+  // See: https://chutes.ai/docs/examples/llm-chat
+  model: process.env.MODEL || "moonshotai/Kimi-K2.5-TEE", // Fast, capable model from Chutes
+  
+  // Alternative models available on Chutes:
+  // - "deepseek-ai/DeepSeek-R1": Advanced reasoning (for complex analysis)
+  // - "unsloth/Llama-3.2-1B-Instruct": Lightweight, fast
+  // - "meta-llama/Llama-3.1-70B": High capability
+  // - "mistralai/Mistral-7B-Instruct": Good balance of speed/quality
+  // - "deepseek-ai/deepseek-coder-6.7b-instruct": Code-focused replies
 
   product: {
     name: "MegaLLM",
@@ -26,16 +35,22 @@ export const CONFIG = {
   // Tweet fetching - using smart orchestration
   tweets: {
     // Enhanced queries with advanced Twitter search operators
-    // Format: "topic -filter:nativeretweets min_faves:5 -filter:videos filter:safe lang:en"
+    // Format: "topic -filter:nativeretweets min_faves:5 -filter:videos filter:safe lang:en since:YYYY-MM-DD"
+    // NOTE: Update 'since' date to last 7 days for recent tweets
     searchQueries: [
-      "llm api gateway -filter:nativeretweets min_faves:5 filter:safe",
-      "unified llm api -filter:videos filter:safe",
-      "llm routing min_faves:3 -filter:nativeretweets",
-      "groq api llm -filter:nativeretweets",
-      "openrouter alternative -filter:videos",
+      "llm api gateway -filter:nativeretweets min_faves:1 filter:safe lang:en since:2026-03-30",
+      "unified llm api -filter:videos filter:safe lang:en since:2026-03-30",
+      "llm routing min_faves:1 -filter:nativeretweets lang:en since:2026-03-30",
+      "groq api llm -filter:nativeretweets lang:en since:2026-03-30",
+      "api gateway alternative -filter:videos lang:en since:2026-03-30",
+      "ai agents llm -filter:nativeretweets lang:en since:2026-03-30",
+      "machine learning api lang:en since:2026-03-30",
+      "python programming lang:en since:2026-03-30",
+      "web development lang:en since:2026-03-30",
+      "devops automation lang:en since:2026-03-30",
     ],
-    maxResults: 4,                         // per query
-    minLikes: 5,                           // Quality filter: minimum 5 likes
+    maxResults: 25,                        // per query - increased from 4
+    minLikes: 1,                           // Quality filter: minimum 1 like - increased from 5
     minReplies: 0,                         // Get all tweets with engagement
   },
   

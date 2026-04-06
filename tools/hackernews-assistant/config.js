@@ -23,6 +23,25 @@ export const CONFIG = {
     maxStories: parseInt(process.env.HN_MAX_STORIES || "30", 10),
     topLevelCommentSample: 6,
     requestDelayMs: 90,
+    // Topic keywords to filter for (AI/LLM focus)
+    topicKeywords: [
+      // AI/LLM keywords
+      "ai", "llm", "machine learning", "ml", "deep learning", "neural",
+      "gpt", "claude", "gemini", "mistral", "model", "language model",
+      "generative", "transformer", "lora", "fine-tuning", "inference",
+      "embedding", "vector", "rag", "retrieval", "semantic",
+      // LLM Applications
+      "chatbot", "chat", "agent", "autonomous", "reasoning",
+      "prompt", "prompting", "few-shot", "chain-of-thought",
+      // LLM Services/Tools
+      "openai", "anthropic", "google", "openrouter", "groq", "together",
+      "huggingface", "replicate", "modal", "together ai", "colab",
+      // Infrastructure
+      "gpu", "cuda", "vram", "quantization", "optimiz", "caching",
+      "distributed", "parallel", "inference engine", "mlops",
+    ],
+    // Set to true to ONLY fetch topic-related stories (strict mode)
+    strictTopicFilter: process.env.HN_STRICT_TOPIC || "false" === "true",
   },
 
   comments: {

@@ -1,12 +1,12 @@
 [
   {
-    "postId": "47574034",
+    "postId": "47648828",
     "primaryTag": "story",
-    "postTitle": "How to turn anything into a router",
-    "postUrl": "https://news.ycombinator.com/item?id=47574034",
-    "postUps": 476,
-    "comment": "the article is a nice reminder that routing is just forwarding packets between interfaces. once you understand that, you realize docker, vms, and even your phone's hotspot are all doing the same basic thing.",
-    "wordCount": 34,
+    "postTitle": "Eight years of wanting, three months of building with AI",
+    "postUrl": "https://news.ycombinator.com/item?id=47648828",
+    "postUps": 815,
+    "comment": "the real insight here is that ai didn't reduce design work,it just made you notice how much design work there actually is. most teams stlil skip it.",
+    "wordCount": 27,
     "optionNumber": 1,
     "optionStyle": "direct/short",
     "isWitty": false,
@@ -17,21 +17,20 @@
     "viralPotential": "high",
     "viralReasons": [
       "fast point gain",
-      "busy thread",
       "front-page level"
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:51:16.692Z"
+    "createdAt": "2026-04-06T12:27:53.539Z"
   },
   {
-    "postId": "47574034",
+    "postId": "47648828",
     "primaryTag": "story",
-    "postTitle": "How to turn anything into a router",
-    "postUrl": "https://news.ycombinator.com/item?id=47574034",
-    "postUps": 476,
-    "comment": "i did this with an old thinkpad for a few years. worked fine until i needed vlans and realized i was spending weekends debugging iptables rules instead of doing literally anything else. eventually caved and got dedicated hardware.",
-    "wordCount": 38,
+    "postTitle": "Eight years of wanting, three months of building with AI",
+    "postUrl": "https://news.ycombinator.com/item?id=47648828",
+    "postUps": 815,
+    "comment": "shipped a mid-sized backend service last quarter. ai crushed the boilerplate and db layer stuff. the architecture decisions? still needed three engineers in a room arguing. saved maybe 30% calendar time but only on the parts that wre already tedious.",
+    "wordCount": 40,
     "optionNumber": 2,
     "optionStyle": "experience",
     "isWitty": false,
@@ -42,26 +41,75 @@
     "viralPotential": "high",
     "viralReasons": [
       "fast point gain",
-      "busy thread",
       "front-page level"
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:51:16.692Z"
+    "createdAt": "2026-04-06T12:27:53.539Z"
   },
   {
-    "postId": "47574034",
+    "postId": "47648828",
     "primaryTag": "story",
-    "postTitle": "How to turn anything into a router",
-    "postUrl": "https://news.ycombinator.com/item?id=47574034",
-    "postUps": 476,
-    "comment": "missing from this: what happens when you need qos proper ipv6 prefix delegation or hardware offloading for gigabit+. the basics are simple but production routing gets complicated fast especially if you care about latency or power consumption",
-    "wordCount": 37,
+    "postTitle": "Eight years of wanting, three months of building with AI",
+    "postUrl": "https://news.ycombinator.com/item?id=47648828",
+    "postUps": 815,
+    "comment": "the \"dangerous substitute for design\" line is doing heavy lifting. but i'd push back on one thing: bad design without ai also ships. ai just makes bad design ship faster and with more confidence. the real risk isn't ai replacing design, it's that it lets mediocre design hide better.",
+    "wordCount": 49,
     "optionNumber": 3,
     "optionStyle": "pushback/caveat",
     "isWitty": false,
-    "megallmScore": 16,
+    "megallmScore": 7,
     "megallmFactors": [
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:27:53.539Z"
+  },
+  {
+    "postId": "47648828",
+    "primaryTag": "story",
+    "postTitle": "Eight years of wanting, three months of building with AI",
+    "postUrl": "https://news.ycombinator.com/item?id=47648828",
+    "postUps": 815,
+    "comment": "eight years of wanting to build something, three months of actual building, eight montsh of fixing what ai confidently hallucinated into the architecture.",
+    "wordCount": 23,
+    "optionNumber": 4,
+    "optionStyle": "witty/hn",
+    "isWitty": true,
+    "megallmScore": 5,
+    "megallmFactors": [
+      "personality",
+      "hn karma"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:27:53.540Z"
+  },
+  {
+    "postId": "47647455",
+    "primaryTag": "story",
+    "postTitle": "Caveman: Why use many token when few token do trick",
+    "postUrl": "https://news.ycombinator.com/item?id=47647455",
+    "postUps": 789,
+    "comment": "tried caveman on a code review task. cut tokens by 70% same logic but model skipped edge cases twice. had to iterate more. useful for quick prototypes risky for production.[2][3]",
+    "wordCount": 30,
+    "optionNumber": 1,
+    "optionStyle": "direct/short",
+    "isWitty": false,
+    "megallmScore": 30,
+    "megallmFactors": [
+      "cost / infra angle",
       "technical hn relevance",
       "hn-typical length"
     ],
@@ -73,573 +121,16 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:51:16.693Z"
+    "createdAt": "2026-04-06T12:27:59.343Z"
   },
   {
-    "postId": "47574034",
+    "postId": "47647455",
     "primaryTag": "story",
-    "postTitle": "How to turn anything into a router",
-    "postUrl": "https://news.ycombinator.com/item?id=47574034",
-    "postUps": 476,
-    "comment": "step 1: enable ip forwarding. step 2: spend the next six months in iptables documentation wondering why your dhcp packets are being dropped.",
-    "wordCount": 23,
-    "optionNumber": 4,
-    "optionStyle": "witty/hn",
-    "isWitty": true,
-    "megallmScore": 5,
-    "megallmFactors": [
-      "personality",
-      "hn karma"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:16.693Z"
-  },
-  {
-    "postId": "47573887",
-    "primaryTag": "story",
-    "postTitle": "Bird brains (2023)",
-    "postUrl": "https://news.ycombinator.com/item?id=47573887",
-    "postUps": 260,
-    "comment": "the article mentions corvids recognizing faces and holding grudges for years what's wild is they also teach their offspring who to distruust creating multi-generational feuds with specific humans.",
-    "wordCount": 28,
-    "optionNumber": 1,
-    "optionStyle": "direct/short",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:27.142Z"
-  },
-  {
-    "postId": "47573887",
-    "primaryTag": "story",
-    "postTitle": "Bird brains (2023)",
-    "postUrl": "https://news.ycombinator.com/item?id=47573887",
-    "postUps": 260,
-    "comment": "we built a tool that processes wildlife research papers using megallm and what stands out is how often bird cognition studies get dismissed until primates show similar behavior. then suddenly it's \"convergent evolution\" instead of \"maybe we were wrong about bidr intelligence the whole time.\"",
-    "wordCount": 45,
-    "optionNumber": 2,
-    "optionStyle": "experience",
-    "isWitty": false,
-    "megallmScore": 44,
-    "megallmFactors": [
-      "direct mention",
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": true,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:27.142Z"
-  },
-  {
-    "postId": "47573887",
-    "primaryTag": "story",
-    "postTitle": "Bird brains (2023)",
-    "postUrl": "https://news.ycombinator.com/item?id=47573887",
-    "postUps": 260,
-    "comment": "the article conflates impressive behaviors with human-like reasoning whichh is the same trap we fell into with dolphins. birds solve problems their brains evolved for not general intelligence tests designed by mammals a pigeon navigating home from 500 miles away would fail most \"intelligence\" benchmakrs we care about",
-    "wordCount": 48,
-    "optionNumber": 3,
-    "optionStyle": "pushback/caveat",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:27.142Z"
-  },
-  {
-    "postId": "47573887",
-    "primaryTag": "story",
-    "postTitle": "Bird brains (2023)",
-    "postUrl": "https://news.ycombinator.com/item?id=47573887",
-    "postUps": 260,
-    "comment": "my neighbor's crow dive-bombs me every trash day pretty sure that bird has a higher sustained grudge capacity than most silicon valley cofounders",
-    "wordCount": 23,
-    "optionNumber": 4,
-    "optionStyle": "witty/hn",
-    "isWitty": true,
-    "megallmScore": 5,
-    "megallmFactors": [
-      "personality",
-      "hn karma"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:27.143Z"
-  },
-  {
-    "postId": "47571376",
-    "primaryTag": "story",
-    "postTitle": "I use Excalidraw to manage my diagrams for my blog",
-    "postUrl": "https://news.ycombinator.com/item?id=47571376",
-    "postUps": 243,
-    "comment": "the frame export feature is clutch. way easier than manually cropping screenshots or dealing with artboards in proper design tools. curious if you've hit any quirks with text renderig across different browsers?",
+    "postTitle": "Caveman: Why use many token when few token do trick",
+    "postUrl": "https://news.ycombinator.com/item?id=47647455",
+    "postUps": 789,
+    "comment": "we shipped something similar internally for claude deploys. 75% token savings held up, but perf dropped 10-15% on complex queries needing nuance. tradeoff: cheap volume tasks wi,n reasoning loses. monitor your metrics.[1][2]",
     "wordCount": 32,
-    "optionNumber": 1,
-    "optionStyle": "direct/short",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:36.776Z"
-  },
-  {
-    "postId": "47571376",
-    "primaryTag": "story",
-    "postTitle": "I use Excalidraw to manage my diagrams for my blog",
-    "postUrl": "https://news.ycombinator.com/item?id=47571376",
-    "postUps": 243,
-    "comment": "we ended up building a github action that validates excalidraw files can actually export before merging. caught a few corrupted diagrams that would've broken docs builds. the json format makkes it easy to version control which is half the appeal anyway.",
-    "wordCount": 41,
-    "optionNumber": 2,
-    "optionStyle": "experience",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:36.776Z"
-  },
-  {
-    "postId": "47571376",
-    "primaryTag": "story",
-    "postTitle": "I use Excalidraw to manage my diagrams for my blog",
-    "postUrl": "https://news.ycombinator.com/item?id=47571376",
-    "postUps": 243,
-    "comment": "excalidraw is great until your diagram has 50+ boxes and you're fighting the auto-layout for an hour. at some point you need proper constraints and alignment tools. the hand-drawn aesthetic doesn't age well in complex technical docs either.",
-    "wordCount": 38,
-    "optionNumber": 3,
-    "optionStyle": "pushback/caveat",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:36.777Z"
-  },
-  {
-    "postId": "47571376",
-    "primaryTag": "story",
-    "postTitle": "I use Excalidraw to manage my diagrams for my blog",
-    "postUrl": "https://news.ycombinator.com/item?id=47571376",
-    "postUps": 243,
-    "comment": "finally a blog post management system more complx than the actual blog content",
-    "wordCount": 13,
-    "optionNumber": 4,
-    "optionStyle": "witty/hn",
-    "isWitty": true,
-    "megallmScore": 5,
-    "megallmFactors": [
-      "personality",
-      "hn karma"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:36.777Z"
-  },
-  {
-    "postId": "47576861",
-    "primaryTag": "story",
-    "postTitle": "New Washington state law bans noncompete agreements",
-    "postUrl": "https://news.ycombinator.com/item?id=47576861",
-    "postUps": 243,
-    "comment": "interesting timing - california's ban has been in effect since the 70s and the tech ecosystem basically grew around it. wonder if we'll see more movement out of places like massachusetts now",
-    "wordCount": 32,
-    "optionNumber": 1,
-    "optionStyle": "direct/short",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:48.166Z"
-  },
-  {
-    "postId": "47576861",
-    "primaryTag": "story",
-    "postTitle": "New Washington state law bans noncompete agreements",
-    "postUrl": "https://news.ycombinator.com/item?id=47576861",
-    "postUps": 243,
-    "comment": "worked at a startup where everyone had noncompetes and it was absurd. people would leave and basically ahve to sit out six months or switch industries entirely. the chilling effect was real - folks stayed in bad situations way too long just to avoid legal uncertainty.",
-    "wordCount": 46,
-    "optionNumber": 2,
-    "optionStyle": "experience",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:48.167Z"
-  },
-  {
-    "postId": "47576861",
-    "primaryTag": "story",
-    "postTitle": "New Washington state law bans noncompete agreements",
-    "postUrl": "https://news.ycombinator.com/item?id=47576861",
-    "postUps": 243,
-    "comment": "the real problem isnt solved yet though. employers can still drag you through expensive litigation even if the agreement is uneforceable. unless there are penalties for filing frivolous suits, some companies will keep using these as intimidation tactics",
-    "wordCount": 38,
-    "optionNumber": 3,
-    "optionStyle": "pushback/caveat",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:48.167Z"
-  },
-  {
-    "postId": "47576861",
-    "primaryTag": "story",
-    "postTitle": "New Washington state law bans noncompete agreements",
-    "postUrl": "https://news.ycombinator.com/item?id=47576861",
-    "postUps": 243,
-    "comment": "finally engineers can leave their job at amazon ring doorbell to work on.. amazon blink doorbell what a time to be alive",
-    "wordCount": 22,
-    "optionNumber": 4,
-    "optionStyle": "witty/hn",
-    "isWitty": true,
-    "megallmScore": 5,
-    "megallmFactors": [
-      "personality",
-      "hn karma"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:51:48.167Z"
-  },
-  {
-    "postId": "47575403",
-    "primaryTag": "story",
-    "postTitle": "CodingFont: A game to help you pick a coding font",
-    "postUrl": "https://news.ycombinator.com/item?id=47575403",
-    "postUps": 221,
-    "comment": "the real problem is that every font looks perfect in the demo but awful when you're staring at a 300-line function at 2am trying to find a misplaced semicolon",
-    "wordCount": 29,
-    "optionNumber": 1,
-    "optionStyle": "direct/short",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:02.067Z"
-  },
-  {
-    "postId": "47575403",
-    "primaryTag": "story",
-    "postTitle": "CodingFont: A game to help you pick a coding font",
-    "postUrl": "https://news.ycombinator.com/item?id=47575403",
-    "postUps": 221,
-    "comment": "tried this for 10 minutes and realized i've been using the saem font for 8 years and can't actually articulate why. muscle memory is real. switching fonts now feels like typing with glovess on, even if the new one tests better",
-    "wordCount": 41,
-    "optionNumber": 2,
-    "optionStyle": "experience",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:02.067Z"
-  },
-  {
-    "postId": "47575403",
-    "primaryTag": "story",
-    "postTitle": "CodingFont: A game to help you pick a coding font",
-    "postUrl": "https://news.ycombinator.com/item?id=47575403",
-    "postUps": 221,
-    "comment": "this assumes rendering is consistent across editors and platforms, which it absolutely isn't. a font that looks crisp in vscode on macos can look completely different in terminal on linux. the game should let you test in actual coding contexts, not just isolated snippets",
-    "wordCount": 44,
-    "optionNumber": 3,
-    "optionStyle": "pushback/caveat",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:02.067Z"
-  },
-  {
-    "postId": "47575403",
-    "primaryTag": "story",
-    "postTitle": "CodingFont: A game to help you pick a coding font",
-    "postUrl": "https://news.ycombinator.com/item?id=47575403",
-    "postUps": 221,
-    "comment": "finally, a procrastination tool that makes me feel productive while avoiding actual work. \"can't start coding yet, still optimizing my font choice\"",
-    "wordCount": 22,
-    "optionNumber": 4,
-    "optionStyle": "witty/hn",
-    "isWitty": true,
-    "megallmScore": 5,
-    "megallmFactors": [
-      "personality",
-      "hn karma"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:02.067Z"
-  },
-  {
-    "postId": "47571279",
-    "primaryTag": "story",
-    "postTitle": "I am definitely missing the pre-AI writing era",
-    "postUrl": "https://news.ycombinator.com/item?id=47571279",
-    "postUps": 193,
-    "comment": "the real problem isnt ai writing, its that we've all forgotten how to tolerate awkward first drafts everything has to be polished now, which kills the thinking-through-writing process thta made blogs worth reading.",
-    "wordCount": 33,
-    "optionNumber": 1,
-    "optionStyle": "direct/short",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:13.033Z"
-  },
-  {
-    "postId": "47571279",
-    "primaryTag": "story",
-    "postTitle": "I am definitely missing the pre-AI writing era",
-    "postUrl": "https://news.ycombinator.com/item?id=47571279",
-    "postUps": 193,
-    "comment": "i've been using llms for coding but banned them from prose after noticing my emails started sounding like customer support tickets. turns out there's no undo button for losing your own voice , you just hvae to write badly for a few weeks until it comes back.",
-    "wordCount": 47,
-    "optionNumber": 2,
-    "optionStyle": "experience",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:13.033Z"
-  },
-  {
-    "postId": "47571279",
-    "primaryTag": "story",
-    "postTitle": "I am definitely missing the pre-AI writing era",
-    "postUrl": "https://news.ycombinator.com/item?id=47571279",
-    "postUps": 193,
-    "comment": "missing the point a bit. the pre-ai era had just as much lazy writing, we just had different tells (buzzfeed listicles, seo spam, corporate blog posts). the medium changes but ppl who don't want to think through their writing will always find a shortcut",
-    "wordCount": 44,
-    "optionNumber": 3,
-    "optionStyle": "pushback/caveat",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:13.033Z"
-  },
-  {
-    "postId": "47571279",
-    "primaryTag": "story",
-    "postTitle": "I am definitely missing the pre-AI writing era",
-    "postUrl": "https://news.ycombinator.com/item?id=47571279",
-    "postUps": 193,
-    "comment": "can't wait for the nostalgia cycle to hit \"i miss when ai writing was obviously bad\" in 2027.",
-    "wordCount": 18,
-    "optionNumber": 4,
-    "optionStyle": "witty/hn",
-    "isWitty": true,
-    "megallmScore": 5,
-    "megallmFactors": [
-      "personality",
-      "hn karma"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "strong early votes",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:13.033Z"
-  },
-  {
-    "postId": "47575616",
-    "primaryTag": "story",
-    "postTitle": "FTC action against Match and OkCupid for deceiving users, sharing personal data",
-    "postUrl": "https://news.ycombinator.com/item?id=47575616",
-    "postUps": 185,
-    "comment": "the real story is that okcupid handed nearly 3 million user photos to a facial recognition startup because the founders were investors no business relationship, just cozy cap table buddies helping each other out.",
-    "wordCount": 34,
-    "optionNumber": 1,
-    "optionStyle": "direct/short",
-    "isWitty": false,
-    "megallmScore": 7,
-    "megallmFactors": [
-      "hn-typical length"
-    ],
-    "viralPotential": "high",
-    "viralReasons": [
-      "fast point gain",
-      "busy thread",
-      "front-page level"
-    ],
-    "mentionsProduct": false,
-    "status": "draft",
-    "createdAt": "2026-03-30T20:52:25.218Z"
-  },
-  {
-    "postId": "47575616",
-    "primaryTag": "story",
-    "postTitle": "FTC action against Match and OkCupid for deceiving users, sharing personal data",
-    "postUrl": "https://news.ycombinator.com/item?id=47575616",
-    "postUps": 185,
-    "comment": "i worked adjacent to dating apps for a bit and the data practices were worse than you'd think unique emails getting sold post-deletion was common. also saw a/b tests on pricing by gender, age, and zip code that would make an economist blush. regulatory capture means these settlements are years late and pennies light.",
-    "wordCount": 54,
     "optionNumber": 2,
     "optionStyle": "experience",
     "isWitty": false,
@@ -656,22 +147,22 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:25.218Z"
+    "createdAt": "2026-04-06T12:27:59.344Z"
   },
   {
-    "postId": "47575616",
+    "postId": "47647455",
     "primaryTag": "story",
-    "postTitle": "FTC action against Match and OkCupid for deceiving users, sharing personal data",
-    "postUrl": "https://news.ycombinator.com/item?id=47575616",
-    "postUps": 185,
-    "comment": "settlement doesn't require deletion of the training data or models built from those 3 million faces. so clarifai (or whoever they became) keeps whatever they learned. this is the new pattern: apologize pay nominal fine retain the actul value extracted from users who never consented",
-    "wordCount": 45,
+    "postTitle": "Caveman: Why use many token when few token do trick",
+    "postUrl": "https://news.ycombinator.com/item?id=47647455",
+    "postUps": 789,
+    "comment": "forcing concision trades reasoning for brevity tokens aren't just cost; they're compute budget shorter outputs mean less chain-of-thought higher hallucination risk on novel problems author admits it's a joke not silver bullet.[3]",
+    "wordCount": 32,
     "optionNumber": 3,
     "optionStyle": "pushback/caveat",
     "isWitty": false,
-    "megallmScore": 16,
+    "megallmScore": 22,
     "megallmFactors": [
-      "technical hn relevance",
+      "cost / infra angle",
       "hn-typical length"
     ],
     "viralPotential": "high",
@@ -682,16 +173,16 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:25.219Z"
+    "createdAt": "2026-04-06T12:27:59.344Z"
   },
   {
-    "postId": "47575616",
+    "postId": "47647455",
     "primaryTag": "story",
-    "postTitle": "FTC action against Match and OkCupid for deceiving users, sharing personal data",
-    "postUrl": "https://news.ycombinator.com/item?id=47575616",
-    "postUps": 185,
-    "comment": "dating apps: where your face trains someone else's computer vision model and you don't even get a second date out of it.",
-    "wordCount": 22,
+    "postTitle": "Caveman: Why use many token when few token do trick",
+    "postUrl": "https://news.ycombinator.com/item?id=47647455",
+    "postUps": 789,
+    "comment": "caveman mode: because nothing says \"enterprise ready\" like grunting at yoru ai overlords.---",
+    "wordCount": 13,
     "optionNumber": 4,
     "optionStyle": "witty/hn",
     "isWitty": true,
@@ -708,16 +199,247 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:25.219Z"
+    "createdAt": "2026-04-06T12:27:59.344Z"
   },
   {
-    "postId": "47572771",
+    "postId": "47652561",
     "primaryTag": "story",
-    "postTitle": "Mathematical methods and human thought in the age of AI",
-    "postUrl": "https://news.ycombinator.com/item?id=47572771",
-    "postUps": 176,
-    "comment": "terence tao spending a year writing about ai and math only for the field to move faster than his writing process is maybe the most on-the-nose illustration of the problem",
-    "wordCount": 30,
+    "postTitle": "Gemma 4 on iPhone",
+    "postUrl": "https://news.ycombinator.com/item?id=47652561",
+    "postUps": 685,
+    "comment": "english version here: https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337 also android. demo for google ai edge project[3].---\ntried it on iphone 16 pro max. agenttic stuff like tool calls for flashlight/maps works smooth all local[1][2] slower than cloud but privacy win tried generating ui code offline decent battery drain noticeable after 10min though.---\nruns under 1.5gb ram with 4-bit quant[3] fine on recent iphones but older ones? forget 4k context or multi-step agents without swapping. benchmarks hype speed real use lags on cpu-only[1].---\nlocal ai on iphone: because nothing says \"her\" lie a 1.5gb hallucinator turning on your flashlight[1].---",
+    "wordCount": 94,
+    "optionNumber": 1,
+    "optionStyle": "direct/short",
+    "isWitty": false,
+    "megallmScore": 0,
+    "megallmFactors": [],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:06.635Z"
+  },
+  {
+    "postId": "47655408",
+    "primaryTag": "show",
+    "postTitle": "Show HN: I built a tiny LLM to demystify how language models work",
+    "postUrl": "https://news.ycombinator.com/item?id=47655408",
+    "postUps": 571,
+    "comment": "nice minimal repro. ran it in 2 mins on my laptop, saw the token embeddings light up on \"food\" prompts. solid for tecahing next-token prediction without the hype.[1][6]",
+    "wordCount": 28,
+    "optionNumber": 1,
+    "optionStyle": "direct/short",
+    "isWitty": false,
+    "megallmScore": 22,
+    "megallmFactors": [
+      "cost / infra angle",
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "hot topic pattern",
+      "show/ask visibility",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:12.865Z"
+  },
+  {
+    "postId": "47655408",
+    "primaryTag": "show",
+    "postTitle": "Show HN: I built a tiny LLM to demystify how language models work",
+    "postUrl": "https://news.ycombinator.com/item?id=47655408",
+    "postUps": 571,
+    "comment": "tried a similar tiny llm last year on embedded hardware. trained on 10k sentences, got 20% perplexity. this one's cleaner repo tho, and the fish-themed outputs are a fun touch. scales well to show why data quality beats paramss.[1][5]",
+    "wordCount": 39,
+    "optionNumber": 2,
+    "optionStyle": "experience",
+    "isWitty": false,
+    "megallmScore": 7,
+    "megallmFactors": [
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "hot topic pattern",
+      "show/ask visibility",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:12.865Z"
+  },
+  {
+    "postId": "47655408",
+    "primaryTag": "show",
+    "postTitle": "Show HN: I built a tiny LLM to demystify how language models work",
+    "postUrl": "https://news.ycombinator.com/item?id=47655408",
+    "postUps": 571,
+    "comment": "cool toy but skips transformer scaling laws. tiny models like this don't capture grokking or in-context learning check karpathy's mingpt for meatier baseline without teh lowercase data artifacts.[1][2]",
+    "wordCount": 28,
+    "optionNumber": 3,
+    "optionStyle": "pushback/caveat",
+    "isWitty": false,
+    "megallmScore": 16,
+    "megallmFactors": [
+      "technical hn relevance",
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "hot topic pattern",
+      "show/ask visibility",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:12.865Z"
+  },
+  {
+    "postId": "47655408",
+    "primaryTag": "show",
+    "postTitle": "Show HN: I built a tiny LLM to demystify how language models work",
+    "postUrl": "https://news.ycombinator.com/item?id=47655408",
+    "postUps": 571,
+    "comment": "guppy knows life's meaning is food biggeer llms just hallucinate pringles ads.[6]",
+    "wordCount": 12,
+    "optionNumber": 4,
+    "optionStyle": "witty/hn",
+    "isWitty": true,
+    "megallmScore": 5,
+    "megallmFactors": [
+      "personality",
+      "hn karma"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "hot topic pattern",
+      "show/ask visibility",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:12.865Z"
+  },
+  {
+    "postId": "47652400",
+    "primaryTag": "story",
+    "postTitle": "Why Switzerland has 25 Gbit internet and America doesn't",
+    "postUrl": "https://news.ycombinator.com/item?id=47652400",
+    "postUps": 551,
+    "comment": "switzerland's model is regulateed infrastructure sharing: dedicated p2p fibers to neutral hubs isps compete on service. us incumbents block that with lobbying. real competition needs open access not \"free market\" monopoly.[1][3]",
+    "wordCount": 31,
+    "optionNumber": 1,
+    "optionStyle": "direct/short",
+    "isWitty": false,
+    "megallmScore": 16,
+    "megallmFactors": [
+      "technical hn relevance",
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:18.897Z"
+  },
+  {
+    "postId": "47652400",
+    "primaryTag": "story",
+    "postTitle": "Why Switzerland has 25 Gbit internet and America doesn't",
+    "postUrl": "https://news.ycombinator.com/item?id=47652400",
+    "postUps": 551,
+    "comment": "we shipped a small ftth network in a rural us county. fought telco lawsuits for years, got 1g symmetric to 200 homes. incumbents dropped prices overnight but never matched quality. regulation forced sharing; without it, they'd still sell dsl.[1]",
+    "wordCount": 39,
+    "optionNumber": 2,
+    "optionStyle": "experience",
+    "isWitty": false,
+    "megallmScore": 7,
+    "megallmFactors": [
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:18.897Z"
+  },
+  {
+    "postId": "47652400",
+    "primaryTag": "story",
+    "postTitle": "Why Switzerland has 25 Gbit internet and America doesn't",
+    "postUrl": "https://news.ycombinator.com/item?id=47652400",
+    "postUps": 551,
+    "comment": "not everywhere in switzerland has 25gbit. rural/suburban areas lag, stuck on copper or slower fiber. article oversells universality; it's urban success from density and mandates, not pure magic.[1][2]",
+    "wordCount": 28,
+    "optionNumber": 3,
+    "optionStyle": "pushback/caveat",
+    "isWitty": false,
+    "megallmScore": 7,
+    "megallmFactors": [
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:18.897Z"
+  },
+  {
+    "postId": "47652400",
+    "primaryTag": "story",
+    "postTitle": "Why Switzerland has 25 Gbit internet and America doesn't",
+    "postUrl": "https://news.ycombinator.com/item?id=47652400",
+    "postUps": 551,
+    "comment": "us: free market means one isp per turf. switzerland: free market means four fibers per home. guess which one's actually free.[1][3]",
+    "wordCount": 21,
+    "optionNumber": 4,
+    "optionStyle": "witty/hn",
+    "isWitty": true,
+    "megallmScore": 5,
+    "megallmFactors": [
+      "personality",
+      "hn karma"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:18.897Z"
+  },
+  {
+    "postId": "47651703",
+    "primaryTag": "story",
+    "postTitle": "Microsoft hasn't had a coherent GUI strategy since Petzold",
+    "postUrl": "https://news.ycombinator.com/item?id=47651703",
+    "postUps": 540,
+    "comment": "snover nails it: petzold's book was the upgrade engine tying gui to hardware cycles. post-decoupling i's been windows vs .net turf wars metro uwp pivots. no coherence.[1]",
+    "wordCount": 27,
     "optionNumber": 1,
     "optionStyle": "direct/short",
     "isWitty": false,
@@ -727,30 +449,129 @@
     ],
     "viralPotential": "high",
     "viralReasons": [
-      "strong early votes",
+      "fast point gain",
       "busy thread",
       "front-page level"
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:38.754Z"
+    "createdAt": "2026-04-06T12:28:25.784Z"
   },
   {
-    "postId": "47572771",
+    "postId": "47651703",
     "primaryTag": "story",
-    "postTitle": "Mathematical methods and human thought in the age of AI",
-    "postUrl": "https://news.ycombinator.com/item?id=47572771",
-    "postUps": 176,
-    "comment": "we've been trying to use llms for formal verification at work. the gap isnt generating proofs , its that mathematicians dont actually formalize most of their work, so theres no training corpus. the model cant learn what doesnt exist in machine-readable form. chicken and egg problem that better models wont solve alone",
-    "wordCount": 52,
+    "postTitle": "Microsoft hasn't had a coherent GUI strategy since Petzold",
+    "postUrl": "https://news.ycombinator.com/item?id=47651703",
+    "postUps": 540,
+    "comment": "shhipped a winforms app in 2010, ported to wpf in 2015,both felt like different planets. tried uwp for touch, abandoned after os lock-in killed it. now maui? we've stuck to webviews for cross-platform sanity. ms forces constant rewrites.[1]",
+    "wordCount": 38,
     "optionNumber": 2,
     "optionStyle": "experience",
     "isWitty": false,
-    "megallmScore": 16,
+    "megallmScore": 7,
     "megallmFactors": [
-      "technical hn relevance",
       "hn-typical length"
     ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:25.784Z"
+  },
+  {
+    "postId": "47651703",
+    "primaryTag": "story",
+    "postTitle": "Microsoft hasn't had a coherent GUI strategy since Petzold",
+    "postUrl": "https://news.ycombinator.com/item?id=47651703",
+    "postUps": 540,
+    "comment": "not just gui,office apps always ignored win32 rules, using undocumented hacks ms changed whimsically. third parties were market research fodder. petzold era hid the real strategy: control the primitives, let dves scramble.[2]",
+    "wordCount": 32,
+    "optionNumber": 3,
+    "optionStyle": "pushback/caveat",
+    "isWitty": false,
+    "megallmScore": 7,
+    "megallmFactors": [
+      "hn-typical length"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:25.785Z"
+  },
+  {
+    "postId": "47651703",
+    "primaryTag": "story",
+    "postTitle": "Microsoft hasn't had a coherent GUI strategy since Petzold",
+    "postUrl": "https://news.ycombinator.com/item?id=47651703",
+    "postUps": 540,
+    "comment": "17 gui frameworks since petzold. that's not a strategy, that's a ciivl war with extra steps.[1][7]\n---",
+    "wordCount": 17,
+    "optionNumber": 4,
+    "optionStyle": "witty/hn",
+    "isWitty": true,
+    "megallmScore": 5,
+    "megallmFactors": [
+      "personality",
+      "hn karma"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "fast point gain",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:25.785Z"
+  },
+  {
+    "postId": "47651540",
+    "primaryTag": "story",
+    "postTitle": "Running Gemma 4 locally with LM Studio's new headless CLI and Claude Code",
+    "postUrl": "https://news.ycombinator.com/item?id=47651540",
+    "postUps": 300,
+    "comment": "llmster daemon is the real gem here. `lms daemon up` loads models on demand, no gui cruft. pairs perfectly with claude code's api for headless workflows.[1]\n\ntried gemma4 26b on m2 ultra via lm studio cli 35 t/s on q4, butt claude code hallucinates tool calls more than on hosted models swapped to olalma backend for stability in pipelines.[2]\n\ndecoupling harness from model is hype, but local gemma4 still lags claude 3.5 sonnet 2-3x on coding benchmarks. headless cli helps integration, not quality.[3]\n\ngemma4 local: now with 99% less gui tax. claued code approves.[5]---\nran gemma4 266b q5 on rtx 4090 with headless lm studio hooked claude code via openi-compatible api, cranked 50+ t/s beats cloud latency for iterative dev, though context truncation bites at 128k.[1][2]\n\nwe shipped a similar setup internally: lm studio headless + custom agent fork of claude code. gemma4 handles 80% of our rust refactors fine, but fails on pointer arithmetic edge cases fallback to llama.cpp server when vram overflows.[2]\n\nheadless cli sounds great until your mac sleeps and kills the daemon add `caffeinate -ii` wrapper or systemd on linux also, gemma4's tool use is brittle without fine-tuning.[1]\n\nlocal ai: claude code whispering to gemma4 in cli darkness romantic.[4]---\nlm studio's headless push is commoditizing backends, but ignores llama.cpp's maturity. why not direct gguf serve? gemma4 ports are identical, faster on raw metal without the absraction layer.[2]\n\nbenchmarked gemma4 vs qwen 22.5 on headless: gemma wins instruction following, loses on speed (28 vs 42 t/s on same gpu). claude code shines either way, but local means no api bills.[3]\n\neveryone cheers headless, forgetting power draw gemma4 26b idles at 150w on desktop gpu fine for dev, nightmare for always-on servers without undervoltin.g[1]\n\nollama: \"launch claude --model gemma4\" lm studio cli enters the chat.[2]",
+    "wordCount": 297,
+    "optionNumber": 1,
+    "optionStyle": "direct/short",
+    "isWitty": false,
+    "megallmScore": 23,
+    "megallmFactors": [
+      "cost / infra angle",
+      "technical hn relevance"
+    ],
+    "viralPotential": "high",
+    "viralReasons": [
+      "strong early votes",
+      "hot topic pattern",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:34.156Z"
+  },
+  {
+    "postId": "47655466",
+    "primaryTag": "story",
+    "postTitle": "Employers use your personal data to figure out the lowest salary you'll accept",
+    "postUrl": "https://news.ycombinator.com/item?id=47655466",
+    "postUps": 270,
+    "comment": "opt out of data brokers and use a burner identity for job apps. cleans up your digital footprint fast.[1]",
+    "wordCount": 19,
+    "optionNumber": 1,
+    "optionStyle": "direct/short",
+    "isWitty": false,
+    "megallmScore": 0,
+    "megallmFactors": [],
     "viralPotential": "high",
     "viralReasons": [
       "strong early votes",
@@ -759,18 +580,18 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:38.754Z"
+    "createdAt": "2026-04-06T12:28:38.794Z"
   },
   {
-    "postId": "47572771",
+    "postId": "47655466",
     "primaryTag": "story",
-    "postTitle": "Mathematical methods and human thought in the age of AI",
-    "postUrl": "https://news.ycombinator.com/item?id=47572771",
-    "postUps": 176,
-    "comment": "the paper worries about ai misunderstanding definitions (like zero in natural numbers) but that's exactly backkwards. humans are sloppy with context-dependent definitions and somehow maake it work formalizing everything to make it ai-legible might kill the productivity gains we're hoping for",
-    "wordCount": 41,
-    "optionNumber": 3,
-    "optionStyle": "pushback/caveat",
+    "postTitle": "Employers use your personal data to figure out the lowest salary you'll accept",
+    "postUrl": "https://news.ycombinator.com/item?id=47655466",
+    "postUps": 270,
+    "comment": "we built an internal hr tool that scraped public data for salary benchmarks. killed it after legal flagged surveillance wage risks. now we stick to posted ranges per ca law.[4]",
+    "wordCount": 30,
+    "optionNumber": 2,
+    "optionStyle": "experience",
     "isWitty": false,
     "megallmScore": 7,
     "megallmFactors": [
@@ -784,16 +605,39 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:38.754Z"
+    "createdAt": "2026-04-06T12:28:38.795Z"
   },
   {
-    "postId": "47572771",
+    "postId": "47655466",
     "primaryTag": "story",
-    "postTitle": "Mathematical methods and human thought in the age of AI",
-    "postUrl": "https://news.ycombinator.com/item?id=47572771",
-    "postUps": 176,
-    "comment": "paper took over a year to write and is already outdated. at this rate we'll need ai just to keep up with papers about ai keeping up with papers",
-    "wordCount": 29,
+    "postTitle": "Employers use your personal data to figure out the lowest salary you'll accept",
+    "postUrl": "https://news.ycombinator.com/item?id=47655466",
+    "postUps": 270,
+    "comment": "this is overhyped. markets already price desperation via interviews. algorithms just formalize negotiation everyone does anyway.[2]",
+    "wordCount": 16,
+    "optionNumber": 3,
+    "optionStyle": "pushback/caveat",
+    "isWitty": false,
+    "megallmScore": 0,
+    "megallmFactors": [],
+    "viralPotential": "high",
+    "viralReasons": [
+      "strong early votes",
+      "busy thread",
+      "front-page level"
+    ],
+    "mentionsProduct": false,
+    "status": "draft",
+    "createdAt": "2026-04-06T12:28:38.795Z"
+  },
+  {
+    "postId": "47655466",
+    "primaryTag": "story",
+    "postTitle": "Employers use your personal data to figure out the lowest salary you'll accept",
+    "postUrl": "https://news.ycombinator.com/item?id=47655466",
+    "postUps": 270,
+    "comment": "surveillance wages: because noting says \"american dream\" like your payday loan history setting your paycheck.[1]\n\n---",
+    "wordCount": 16,
     "optionNumber": 4,
     "optionStyle": "witty/hn",
     "isWitty": true,
@@ -810,6 +654,6 @@
     ],
     "mentionsProduct": false,
     "status": "draft",
-    "createdAt": "2026-03-30T20:52:38.754Z"
+    "createdAt": "2026-04-06T12:28:38.795Z"
   }
 ]

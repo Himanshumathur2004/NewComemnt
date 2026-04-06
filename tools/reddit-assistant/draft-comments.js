@@ -273,6 +273,17 @@ function cleanComment(text) {
   return cleaned;
 }
 
+async function appendDraftsToFile(newDrafts) {
+  let existing = [];
+  try {
+    existing = JSON.parse(await readFile(DRAFTS_FILE, "utf-8"));
+  } catch {}
+
+  const all = [...existing, ...newDrafts];
+  await writeFile(DRAFTS_FILE, JSON.stringify(all, null, 2));
+  return all.length;
+}
+
 // ── Main ─────────────────────────────────────────────────
 
 export async function draftComments() {
@@ -312,13 +323,14 @@ export async function draftComments() {
 
   console.log(`\ndrafting ${selected.length} posts (${highPriority} high priority, ${medPriority} medium)\n`);
 
-  const drafts = [];
+  let totalSaved = 0;
   for (const post of selected) {
     try {
       const options = await generateCommentOptions(post, 4);
       const viral = post.viralPotential;
       const OPTION_STYLES = ["direct/short", "personal experience", "unique perspective", "witty/sarcastic"];
 
+      const postDrafts = [];
       for (let i = 0; i < options.length; i++) {
         const cleaned = cleanComment(options[i]);
         const wordCount = cleaned.split(/\s+/).length;
@@ -327,7 +339,7 @@ export async function draftComments() {
           ? { score: 5, factors: ["personality building", "karma farming"] }
           : scoreMegaLLMBenefit(cleaned, post);
 
-        drafts.push({
+        postDrafts.push({
           postId: post.id,
           subreddit: post.subreddit,
           postTitle: post.title,
@@ -353,6 +365,9 @@ export async function draftComments() {
         return scoreMegaLLMBenefit(c, post).score;
       }));
 
+      // Save immediately after drafting this post (streaming save)
+      totalSaved = await appendDraftsToFile(postDrafts);
+
       console.log(`  ✓ r/${post.subreddit}: "${post.title.slice(0, 45)}..." [${viral.level.toUpperCase()}] ${options.length} options, best score: ${topScore}`);
     } catch (err) {
       console.error(`  ✗ r/${post.subreddit}: ${err.message}`);
@@ -361,20 +376,9 @@ export async function draftComments() {
     await new Promise((r) => setTimeout(r, 1000));
   }
 
-  // Load existing and append
-  let existing = [];
-  try {
-    existing = JSON.parse(await readFile(DRAFTS_FILE, "utf-8"));
-  } catch {}
+  console.log(`\nsaved all comment options · total drafts in file: ${totalSaved}`);
 
-  const all = [...existing, ...drafts];
-  await writeFile(DRAFTS_FILE, JSON.stringify(all, null, 2));
-
-  const wittyCount = drafts.filter(d => d.isWitty).length;
-  console.log(`\nsaved ${drafts.length} comment options (${drafts.length / 4 | 0} posts × 4 options, ${wittyCount} witty)`);
-  console.log(`total drafts in file: ${all.length}`);
-
-  return drafts;
+  return totalSaved;
 }
 
 if (process.argv[1]?.includes("draft-comments")) {

@@ -477,7 +477,7 @@ function st(l,v){return '<div class="st"><div class="st-v">'+v+'</div><div class
 function badgeHtml(tag){
   if(platform==='reddit')return 'r/'+esc(tag||'?');
   if(platform==='devto')return '#'+esc(tag||'?');
-  if(platform==='bluesky')return 'lang '+esc(tag||'?');
+  if(platform==='bluesky')return '#'+esc(tag||'?');
   return esc(tag||'?');
 }
 

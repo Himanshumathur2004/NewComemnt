@@ -193,11 +193,6 @@ just the raw comment text for each option. no labels, no "option 1:", just the c
 
   if (!res.ok) {
     const err = await res.text();
-    if (res.status === 401) {
-      console.error(
-        "  → LLM auth failed. If the key is revoked, create a new API key at https://megallm.io and set MEGALLM_API_KEY in .env."
-      );
-    }
     throw new Error(`API error ${res.status}: ${err}`);
   }
 
@@ -220,6 +215,17 @@ function cleanComment(text) {
 
   cleaned = CONFIG.comments.forceLowercase ? humanizeComment(cleaned) : cleaned;
   return cleaned;
+}
+
+async function appendDraftsToFile(newDrafts) {
+  let existing = [];
+  try {
+    existing = JSON.parse(await readFile(DRAFTS_FILE, "utf-8"));
+  } catch {}
+
+  const all = [...existing, ...newDrafts];
+  await writeFile(DRAFTS_FILE, JSON.stringify(all, null, 2));
+  return all.length;
 }
 
 export async function draftComments() {
@@ -257,13 +263,14 @@ export async function draftComments() {
 
   console.log(`\ndrafting ${selected.length} articles (${highPriority} high priority, ${medPriority} medium)\n`);
 
-  const drafts = [];
+  let totalSaved = 0;
   for (const post of selected) {
     try {
       const options = await generateCommentOptions(post, 4);
       const viral = post.viralPotential;
       const OPTION_STYLES = ["direct/short", "personal experience", "unique perspective", "witty/sarcastic"];
 
+      const postDrafts = [];
       for (let i = 0; i < options.length; i++) {
         const cleaned = cleanComment(options[i]);
         const wordCount = cleaned.split(/\s+/).length;
@@ -272,7 +279,7 @@ export async function draftComments() {
           ? { score: 5, factors: ["personality building", "community karma"] }
           : scoreMegaLLMBenefit(cleaned, post);
 
-        drafts.push({
+        postDrafts.push({
           postId: post.id,
           primaryTag: post.primaryTag,
           postTitle: post.title,
@@ -300,6 +307,9 @@ export async function draftComments() {
         })
       );
 
+      // Save immediately after drafting this article (streaming save)
+      totalSaved = await appendDraftsToFile(postDrafts);
+
       console.log(
         `  ✓ #${post.primaryTag}: "${post.title.slice(0, 45)}..." [${viral.level.toUpperCase()}] ${options.length} options, best score: ${topScore}`
       );
@@ -310,21 +320,12 @@ export async function draftComments() {
     await new Promise((r) => setTimeout(r, 1000));
   }
 
-  let existing = [];
-  try {
-    existing = JSON.parse(await readFile(DRAFTS_FILE, "utf-8"));
-  } catch {}
-
-  const all = [...existing, ...drafts];
-  await writeFile(DRAFTS_FILE, JSON.stringify(all, null, 2));
-
-  const wittyCount = drafts.filter((d) => d.isWitty).length;
+  const wittyCount = Math.floor(totalSaved / 4);
   console.log(
-    `\nsaved ${drafts.length} comment options (${(drafts.length / 4) | 0} articles × 4 options, ${wittyCount} witty)`
+    `\nsaved all comment options · total drafts in file: ${totalSaved}`
   );
-  console.log(`total drafts in file: ${all.length}`);
 
-  return drafts;
+  return totalSaved;
 }
 
 if (process.argv[1]?.includes("draft-comments")) {

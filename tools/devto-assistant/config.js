@@ -32,22 +32,22 @@ export const CONFIG = {
 
   tags: [
     "ai",
+    "llm",
     "machinelearning",
+    "deeplearning",
+    "javascript",
+    "python",
     "webdev",
     "devops",
     "opensource",
-    "javascript",
-    "python",
     "programming",
-    "beginners",
-    "discuss",
   ],
 
   posts: {
-    topDays: 7,
-    minReactions: 3,
-    maxComments: 200,
-    articlesPerTag: 5,
+    topDays: 7,             // (deprecated - now using published date for recent articles)
+    minReactions: 1,        // Lowered: fetch recent articles, not just popular ones
+    maxComments: 200,       // Skip huge threads
+    articlesPerTag: 8,      // Fetch up to 8 per tag
   },
 
   comments: {

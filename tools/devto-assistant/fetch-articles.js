@@ -45,8 +45,12 @@ async function fetchCommentsForArticle(articleId) {
 
 async function fetchTag(tag) {
   const { topDays, minReactions, maxComments, articlesPerTag } = CONFIG.posts;
-  const perPage = Math.min(30, articlesPerTag * 2);
-  const url = `https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=${topDays}&per_page=${perPage}`;
+  const perPage = Math.min(50, articlesPerTag * 3); // Fetch more to account for filtering
+  
+  // Use 'published' parameter to get recent articles, not 'top' (which gets trending)
+  // See: https://developers.forem.com/api
+  // &state=published gets published articles, &page=1 to sort by published date
+  const url = `https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&page=1&per_page=${perPage}&state=published`;
 
   try {
     const res = await fetch(url, { headers: HEADERS });
@@ -61,7 +65,8 @@ async function fetchTag(tag) {
         if (!a?.id) return false;
         const reactions = a.positive_reactions_count ?? 0;
         const cc = a.comments_count ?? 0;
-        if (reactions < minReactions) return false;
+        // For recent articles, be more lenient with reaction threshold
+        if (reactions < Math.max(0, minReactions - 2)) return false; // Lower bar for recent
         if (cc > maxComments) return false;
         return true;
       })
@@ -91,7 +96,9 @@ async function fetchTag(tag) {
         };
       });
 
-    console.log(`  ✓ #${tag}: ${posts.length} articles`);
+    const filtered = (Array.isArray(data) ? data : []).length;
+    const kept = posts.length;
+    console.log(`  ✓ #${tag}: ${kept}/${filtered} recent articles (min reactions lowered for recency)`);
     return posts;
   } catch (err) {
     console.error(`  ✗ #${tag}: ${err.message}`);
@@ -102,27 +109,42 @@ async function fetchTag(tag) {
 export async function fetchAllArticles() {
   await mkdir(DATA_DIR, { recursive: true });
 
-  console.log(`\nFetching articles from ${CONFIG.tags.length} tags...\n`);
+  console.log(`\n📚 Fetching RECENT articles from ${CONFIG.tags.length} tags...\n`);
+  console.log(`⚙️  Settings:`);
+  console.log(`   • Min reactions: ${CONFIG.posts.minReactions} (lowered for recency)`);
+  console.log(`   • Max comments: ${CONFIG.posts.maxComments}`);
+  console.log(`   • Per tag: ${CONFIG.posts.articlesPerTag} articles\n`);
 
   const allPosts = [];
+  const seenIds = new Set(); // Track article IDs to avoid duplicates
+
   for (const tag of CONFIG.tags) {
     const posts = await fetchTag(tag);
     for (const post of posts) {
+      // Skip duplicate articles (same ID across multiple tags)
+      if (seenIds.has(post.id)) {
+        console.log(`     (duplicate: ${post.title.slice(0, 40)}...)`);
+        continue;
+      }
+      
+      seenIds.add(post.id);
       post.topComments = await fetchCommentsForArticle(post.id);
+      allPosts.push(post);
       await new Promise((r) => setTimeout(r, 800));
     }
-    allPosts.push(...posts);
     await new Promise((r) => setTimeout(r, 1500));
   }
 
+  // Sort by newest first (for recent articles), then by engagement
   allPosts.sort((a, b) => {
     if (a.isQuestion && !b.isQuestion) return -1;
     if (!a.isQuestion && b.isQuestion) return 1;
-    return b.ups - a.ups;
+    return b.createdUtc - a.createdUtc; // Newest first
   });
 
   await writeFile(POSTS_FILE, JSON.stringify(allPosts, null, 2));
-  console.log(`\nSaved ${allPosts.length} articles to ${POSTS_FILE}`);
+  console.log(`\n✅ Saved ${allPosts.length} UNIQUE RECENT articles to ${POSTS_FILE}\n`);
+  console.log(`📊 Stats: Fetched ${seenIds.size} unique articles from ${CONFIG.tags.length} tags\n`);
   return allPosts;
 }
 

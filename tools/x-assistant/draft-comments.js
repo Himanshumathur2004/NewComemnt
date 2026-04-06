@@ -13,7 +13,7 @@ import { DATA_DIR, TWEETS_FILE, DRAFTS_FILE } from "./paths.js";
 import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 
-async function callOpenRouter(model, systemPrompt, userPrompt) {
+async function callChutesAPI(model, systemPrompt, userPrompt) {
   const apiKey = CONFIG.apiKey;
   const baseURL = CONFIG.apiBaseUrl;
   
@@ -36,7 +36,7 @@ async function callOpenRouter(model, systemPrompt, userPrompt) {
 
   if (!response.ok) {
     const error = await response.text();
-    throw new Error(`OpenRouter API error: ${response.status} ${error}`);
+    throw new Error(`Chutes API error: ${response.status} ${error}`);
   }
 
   const data = await response.json();
@@ -163,7 +163,7 @@ Return valid JSON ONLY:
   const maxAttempts = CONFIG.rateLimiting.maxRetries;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      const text = await callOpenRouter(model, systemPrompt, userPrompt);
+      const text = await callChutesAPI(model, systemPrompt, userPrompt);
 
       const jsonMatch = text.match(/\{[\s\S]*\}/);
       if (!jsonMatch) {

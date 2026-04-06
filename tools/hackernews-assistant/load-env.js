@@ -10,9 +10,16 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 for (const envFile of ["../../.env.local", "../../.env", ".env.local", ".env"]) {
   const p = resolve(__dirname, envFile);
   if (existsSync(p)) {
-    readFileSync(p, "utf-8").split("\n").forEach(line => {
+    let content = readFileSync(p, "utf-8");
+    // Convert CRLF to LF
+    content = content.replace(/\r\n/g, "\n");
+    // Strip UTF-8 BOM if present
+    if (content.startsWith("\ufeff")) {
+      content = content.substring(1);
+    }
+    content.split("\n").forEach(line => {
       const match = line.match(/^([^#=]+)=(.*)$/);
-      if (match && !process.env[match[1].trim()]) {
+      if (match) {
         process.env[match[1].trim()] = match[2].trim();
       }
     });
